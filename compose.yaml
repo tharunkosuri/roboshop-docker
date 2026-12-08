@@ -91,7 +91,7 @@ networks:
     name: roboshop
     driver: bridge
 volumes:
- - mongodb-data
- - redis-data
- - mysql-data
- - rabbitmq-data
+ - mongodb-data:
+ - redis-data:
+ - mysql-data:
+ - rabbitmq-data:
