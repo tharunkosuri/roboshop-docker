@@ -57,7 +57,7 @@ services:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
     volumes:
-    - rabbitmq:/var/lib/rabbitmq
+    - rabbitmq-data:/var/lib/rabbitmq
   payment:
     image: Tharun376/payment:1.0.0
     container_name: payment
