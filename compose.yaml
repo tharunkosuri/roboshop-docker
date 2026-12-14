@@ -1,12 +1,12 @@
 services:
   mongodb:
-    image: Tharun376/mongodb:1.0.0  # docker build -t mongodb:1.0.0
+    image: tharun376/mongodb:1.0.0  # docker build -t mongodb:1.0.0
     build: ./mongodb # Docker file path of mongodb
     container_name: mongodb
     volumes:
     - mongodb-data:/data/db
   catalogue:
-    image: Tharun376/catalogue:1.0.0
+    image: tharun376/catalogue:1.0.0
     build: ./catalogue
     container_name: catalogue
     environment:
@@ -19,7 +19,7 @@ services:
     volumes:
     - redis-data:/data
   user:
-   image: Tharun376/user:1.0.0
+   image: tharun376/user:1.0.0
    build: ./user
    container_name: user
    environment:
@@ -29,7 +29,7 @@ services:
    - mongodb
    - redis
   cart: 
-   image: Tharun376/cart:1.0.0
+   image: tharun376/cart:1.0.0
    build: ./cart
    container_name: cart
    environment:
@@ -37,7 +37,7 @@ services:
      CATALOGUE_HOST: "catalogue"
      CATALOGUE_PORT: "8080"
   mysql:
-    image: Tharun376/mysql:1.0.0
+    image: tharun376/mysql:1.0.0
     build: ./mysql
     container_name: mysql
     environment:
@@ -45,7 +45,7 @@ services:
     volumes:
     - mysql-data:/var/lib/mysql
   shipping:
-    image: Tharun376/shipping:1.0.0
+    image: tharun376/shipping:1.0.0
     build: ./shipping
     container_name: shipping
     environment:
@@ -64,7 +64,7 @@ services:
     volumes:
     - rabbitmq-data:/var/lib/rabbitmq
   payment:
-    image: Tharun376/payment:1.0.0
+    image: tharun376/payment:1.0.0
     container_name: payment
     build: ./payment
     environment:
@@ -78,7 +78,7 @@ services:
     depends_on:
     - rabbitmq
   frontend:
-    image: Tharun376/frontend:1.0.0
+    image: tharun376/frontend:1.0.0
     container_name: frontend
     build: ./frontend
     ports: # -p 80:80
